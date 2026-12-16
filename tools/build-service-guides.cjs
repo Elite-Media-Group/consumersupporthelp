@@ -57,6 +57,8 @@ for (const [slug, guide] of Object.entries(guides)) {
   }).replaceAll('<', '\\u003c');
   fs.writeFileSync(path.join(root, slug + '.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M3FTEYNNQ0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M3FTEYNNQ0');</script>
 <title>${escape(title)}</title><meta name="description" content="${escape(guide.answer)}">
 <link rel="canonical" href="${url}"><link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">${schema}</script></head><body>
