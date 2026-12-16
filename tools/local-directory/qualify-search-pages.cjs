@@ -30,7 +30,8 @@ function update(file, route, vertical) {
     hideFromSearch.add(origin + route);
     html = html.replace(robots, '').replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   }
-  if (generated || listing || excludedMarket) {
+  // Kitchen Remodeling has a dedicated number for both national and local guides.
+  if ((generated || listing || excludedMarket) && vertical !== 'kitchen-remodeling') {
     html = html.replace(callTop, '').replace(callBottom, '');
   }
   if (excludedMarket) {
