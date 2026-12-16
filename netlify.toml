@@ -69,3 +69,8 @@ package = "./netlify/plugins/indexnow"
 
 [[plugins]]
 package = "./netlify/plugins/emg-release-audit"
+
+[[redirects]]
+  from = "/sitemap/xml"
+  to = "/sitemap.xml"
+  status = 301
