@@ -68,6 +68,14 @@ function render(vertical, key, area) {
           'For a freestanding appliance, identify the power, water or fuel connection and confirm whether disconnect and reinstall are part of the quote.',
         'Get the diagnostic fee, parts and labor warranty, and price if the technician makes a second trip in writing.'),
         census('B25003','housing tenure') + census('B25024','units in structure') + source('https://www.cpsc.gov/Recalls','CPSC recall lookup'));
+    case 'kitchen-remodeling':
+      return wrap('What should a kitchen remodel estimate account for?', byAge + byStructure,
+        steps(older >= 30 ? 'Ask how the contractor will document and price wiring or plumbing issues uncovered during demolition.' :
+          'Specify which appliances and fixtures stay in place before asking for prices.',
+        multi >= 25 ? 'Confirm building approvals, work hours and shared utility shutoffs before work starts.' :
+          'Ask how the contractor will protect adjacent rooms and handle debris removal.',
+        'Compare cabinet and countertop allowances, ventilation, permit responsibility and appliance connections.'),
+        census('B25034','year structure built') + census('B25024','units in structure'));
     case 'bathroom-remodeling':
       return wrap('What should a bathroom remodel estimate account for?', byAge + byStructure,
         steps(older >= 30 ? 'For an older bathroom, have the bidder separate the base scope from hidden water damage, deteriorated plumbing and subfloor repairs. Ask who documents conditions after demolition.' :

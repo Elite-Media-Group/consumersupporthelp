@@ -4,6 +4,13 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const origin = 'https://consumersupporthelp.com';
 const guides = {
+  'kitchen-remodeling': {
+    name: 'Kitchen Remodeling',
+    question: 'What should a kitchen remodel quote include?',
+    answer: 'Compare quotes for the same layout, cabinets, countertops and appliances. Ask each contractor to itemize demolition, electrical and plumbing changes, ventilation, permits and cleanup.',
+    steps: ['Mark fixtures and appliances that will move.', 'Compare material allowances and lead times.', 'Ask how unforeseen repairs and changes are priced and approved.'],
+    source: ['FTC guidance on hiring a contractor', 'https://consumer.ftc.gov/features/pass-it-on/home-repair-scams'],
+  },
   'appliance-repair': {
     name: 'Appliance Repair',
     question: 'Should I repair or replace a broken appliance?',

@@ -90,7 +90,7 @@ function list(items) {
   return '<ul class="service-guide-links">' + items.map(([url, label]) => '<li>' + link(url,label) + '</li>').join('') + '</ul>';
 }
 
-if (states.size !== 50 || Object.keys(verticals).length !== 19) throw new Error('Expected 50 states and 19 verticals');
+if (states.size !== 50 || Object.keys(verticals).length !== 20) throw new Error('Expected 50 states and 20 verticals');
 const finderData = {
   services: Object.entries(verticals).map(([id, [name]]) => [id, name]),
   states: [...states].map(([state, places]) => [
@@ -166,10 +166,10 @@ for (const [id, [name, question, answer, checklist, sourceLabel, sourceUrl]] of 
 }
 
 if (publishedResearch.size !== Object.keys(cityResearch).length) throw new Error('City research route missing from generator');
-if (currentRoutes.size !== 10470) throw new Error('Unexpected local directory size: ' + currentRoutes.size);
+if (currentRoutes.size !== 11021) throw new Error('Unexpected local directory size: ' + currentRoutes.size);
 let xml = fs.readFileSync(sitemap, 'utf8');
 const listed = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const additions = [...currentRoutes].filter(route => !listed.has(origin + route)).map(route => '  <url><loc>' + origin + route + '</loc></url>');
 xml = xml.replace('</urlset>', additions.join('\n') + '\n</urlset>');
 fs.writeFileSync(sitemap, xml);
-console.log('Validated 19 verticals × 50 states × 10 city or community pages, plus directory pages.');
+console.log('Validated 20 verticals × 50 states × 10 city or community pages, plus directory pages.');
