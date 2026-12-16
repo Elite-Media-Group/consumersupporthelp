@@ -17,6 +17,7 @@ const callBottom = /<section\b[^>]*data-service-call="bottom"[^>]*>[\s\S]*?<\/se
 const robots = /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi;
 const canonical = /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i;
 
+let ssdiPages = 0;
 function update(file, route, vertical) {
   let html = fs.readFileSync(file, 'utf8');
   const segments = route.split('/').filter(Boolean);
@@ -30,9 +31,14 @@ function update(file, route, vertical) {
     hideFromSearch.add(origin + route);
     html = html.replace(robots, '').replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   }
-  // Kitchen Remodeling has a dedicated number for both national and local guides.
-  if ((generated || listing || excludedMarket) && vertical !== 'kitchen-remodeling') {
+  // Kitchen Remodeling and SSDI have dedicated numbers for both national and local guides.
+  if ((generated || listing || excludedMarket) && vertical !== 'kitchen-remodeling' && vertical !== 'ssdi') {
     html = html.replace(callTop, '').replace(callBottom, '');
+  }
+  if (vertical === 'ssdi') {
+    const target = 'href="tel:' + require('./dids.json').ssdi + '"';
+    if (html.split(target).length < 3) throw new Error('Missing SSDI call actions: ' + route);
+    ssdiPages++;
   }
   if (excludedMarket) {
     html = html.replace('</h1>', '$&<p>The callback program does not cover this state. Use the resources below to research options for your address.</p>');
@@ -69,3 +75,5 @@ const xml = fs.readFileSync(sitemap, 'utf8')
   .replace('</urlset>', '  <url><loc>' + origin + '/editorial-standards/</loc></url>\n</urlset>');
 fs.writeFileSync(sitemap, xml);
 console.log('Search eligibility checked. ' + (hideFromSearch.size - 1) + ' directory URLs remain browseable with noindex.');
+
+console.log('Verified SSDI buttons on ' + ssdiPages + ' pages.');
