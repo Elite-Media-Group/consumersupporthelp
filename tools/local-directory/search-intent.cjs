@@ -101,6 +101,42 @@ for (const [id, [term, answer, action]] of Object.entries(intent)) {
   badges.set(id,count);
 }
 
+const localDecisions = {
+  '/kitchen-remodeling/new-jersey/newark/': {
+    title: 'Newark Kitchen Remodel Quotes and Permit Checklist',
+    description: 'Compare Newark kitchen remodel quotes by scope. Check permit responsibility for layout, wiring, plumbing and ventilation with Newark’s Building Division.',
+    heading: 'Before getting kitchen remodel quotes in Newark',
+    paragraphs: [
+      'Write down whether the sink, range or hood is moving. Give every bidder the same plan and ask them to separate cabinetry and finishes from electrical, plumbing and ventilation work.',
+      'Newark’s Building Division issues permits and conducts inspections for renovation work. Ask the city about your exact scope before signing, then make the contract identify who applies, who pays the fees and who schedules inspections.'
+    ],
+    link: ['https://www.newarknj.gov/543/Building-Division---Office-of-Uniform-Co', 'Newark Building Division permit and inspection information']
+  },
+  '/final-expense/south-carolina/charleston/': {
+    title: 'Charleston Final Expense Insurance and Funeral Cost Checklist',
+    description: 'Prepare a funeral cost checklist for Charleston. Compare itemized prices, existing benefits and the terms of burial or final expense insurance.',
+    heading: 'Ask for the same funeral prices before comparing coverage',
+    paragraphs: [
+      'Call two Charleston-area funeral providers with the same list of services. Specify whether you are pricing a direct cremation, burial or a service with visitation. Ask for the price of each item and whether cemetery or third-party charges are separate.',
+      'Use the written estimates to calculate the gap after confirmed benefits and savings. If comparing insurance, request the exact premium, benefit amount and waiting-period terms in writing.'
+    ],
+    link: ['https://consumer.ftc.gov/consumer-alerts/2024/11/calling-funeral-home-about-prices-services', 'FTC guide to asking funeral homes for prices by phone']
+  }
+};
+
+for (const [route, guide] of Object.entries(localDecisions)) {
+  if (!published.has(origin + route)) throw new Error('Local decision guide missing from sitemap: ' + route);
+  edit(path.join(root, route, 'index.html'), html => {
+    const intro = /<p class="service-guide-intro"[^>]*>[\s\S]*?<\/p>/i;
+    const content = '<section class="service-guide-panel" id="local-decision"><h2>' +
+      escape(guide.heading) + '</h2>' + guide.paragraphs.map(text => '<p>' + escape(text) + '</p>').join('') +
+      '<p><a href="' + escape(guide.link[0]) + '">' + escape(guide.link[1]) + '</a></p></section>';
+    if (!intro.test(html)) throw new Error('Missing introduction for ' + route);
+    return metadata(html, guide.title + ' | ' + brand, guide.description)
+      .replace(intro, match => match + content);
+  });
+}
+
 edit(path.join(root,'pest-control/washington/seattle/index.html'), html => {
   const section = '<section class="section" id="seattle-termites"><div class="container"><h2>Are there termites in Seattle?</h2>' +
     '<p>Yes. Washington State University Extension identifies dampwood and subterranean termites in the region. Dampwood termites are associated with wet or decaying wood, so ask the inspector to check for moisture problems and identify the species before recommending treatment.</p>' +
