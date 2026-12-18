@@ -62,10 +62,12 @@ for (const vertical of Object.keys(verticals)) {
   if (current.has(origin + route)) continue;
   const file = path.join(root, route, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
+  const sourceUrl = new URL(verticals[vertical][5]);
+  if (sourceUrl.protocol !== 'https:') throw new Error('Invalid guide source: ' + vertical);
   const overview = '<section class="service-guide-panel" data-local-evidence><h2>Choose your state to compare local options</h2><p>' +
     esc(verticals[vertical][2]) + '</p><p>Open your state guide to see its checklist and choose a city or community. ' +
-    'Use your address when confirming requirements or availability.</p><p><a href="' + esc(verticals[vertical][6]) + '">' +
-    esc(verticals[vertical][5]) + '</a></p></section>';
+    'Use your address when confirming requirements or availability.</p><p><a href="' + esc(sourceUrl.href) + '">' +
+    esc(sourceUrl.hostname) + '</a></p></section>';
   const target = '<div class="service-guide-wrap service-guide-content">';
   if (!html.includes(target)) throw new Error('Missing directory content anchor at ' + route);
   publish(file, html, route, html.replace(target, target + overview), 'Find ' + verticals[vertical][0] +
