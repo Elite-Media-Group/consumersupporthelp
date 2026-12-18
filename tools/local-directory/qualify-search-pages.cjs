@@ -17,9 +17,38 @@ const callBottom = /<section\b[^>]*data-service-call="bottom"[^>]*>[\s\S]*?<\/se
 const robots = /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi;
 const canonical = /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i;
 
+
+function migratePestIntake(html, route) {
+  let hasForm = false;
+  html = html.replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gi, (tag, script) => {
+    if (!script.includes('api.hsforms.com/')) return tag;
+    if (script.includes('pc-lead-form')) hasForm = true;
+    else if (!script.includes('pest_control_quote')) throw new Error('Unknown legacy intake at ' + route);
+    return '';
+  });
+  if (html.includes('api.hsforms.com/')) throw new Error('Legacy pest lead endpoint remains at ' + route);
+  if (hasForm) {
+    const form = /<form\b[^>]*\bid="pc-lead-form"[^>]*>[\s\S]*?<\/form>/i;
+    if (!form.test(html) || !html.includes('id="form-error"') || !html.includes('id="call-now-panel"')) {
+      throw new Error('Missing pest intake elements at ' + route);
+    }
+    html = html.replace(form, markup => {
+      const submit = /<(?:button|input)\b(?=[^>]*\btype="submit")/i;
+      if (!submit.test(markup)) throw new Error('Missing pest submit button at ' + route);
+      const postForm = markup.replace(/^<form\b/i, '<form method="post" action="/.netlify/functions/pest-control-intake"');
+      return postForm.replace(submit, match =>
+        '<p><label><input type="checkbox" name="loop-consent" required> I agree that Consumer Support Help may contact me about this request. <a href="/privacy">Privacy policy</a></label></p>' + match);
+    });
+    html = html.replace('</body>', '<script defer src="/assets/pest-control-intake.js"></script></body>');
+  }
+  return html.replace(/<p>We never sell, share, or resell your contact information\.[\s\S]*?<\/p>/gi,
+    '<p>Elite Media Group LLC operates Consumer Support Help as a referral service. If you submit a request, we use your contact details to respond. See our <a href="/privacy">privacy policy</a> for details about how information is handled.</p>');
+}
+
 let ssdiPages = 0;
 function update(file, route, vertical) {
   let html = fs.readFileSync(file, 'utf8');
+  if (vertical === 'pest-control') html = migratePestIntake(html, route);
   const segments = route.split('/').filter(Boolean);
   const isGeo = segments.length >= 2 && segments[0] === vertical;
   const generated = isGeo && html.includes('class="service-guide-columns"');
