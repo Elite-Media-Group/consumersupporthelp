@@ -72,5 +72,5 @@ exports.onPostBuild=async({constants,utils})=>{
  }));
  console.log('EMG_RELEASE_AUDIT '+JSON.stringify(metrics));
  if(failures.length)console.log('EMG_RELEASE_FINDINGS '+JSON.stringify(failures));
- if(!urls.length||Object.entries(metrics).some(([key,count])=>key!=='urls'&&count))utils.build.failBuild('EMG release audit failed; inspect metrics');
+ if(!urls.length||Object.entries(metrics).some(([key,count])=>key!=='urls'&&count))utils.build.failBuild('EMG release audit failed: '+JSON.stringify(metrics)+' '+JSON.stringify(failures.slice(0,8)));
 };
