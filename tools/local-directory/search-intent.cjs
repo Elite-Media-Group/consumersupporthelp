@@ -102,6 +102,26 @@ for (const [id, [term, answer, action]] of Object.entries(intent)) {
 }
 
 const localDecisions = {
+  '/plumbing/new-jersey/newark/': {
+    title: 'Newark Plumber Guide: Water Leaks and Sewer Backups',
+    description: 'Figure out who to call for a Newark leak or sewer backup. Compare the city’s guidance for a single fixture, a lowest-level backup or a possible service-line leak.',
+    heading: 'When to call Newark Water and Sewer before hiring a plumber',
+    paragraphs: [
+      'Newark Water and Sewer asks residents to call if the lowest fixture in the building backs up or the backup continues even when nobody is using the plumbing. For a suspected underground service leak, ask the city to investigate where it starts before authorizing a repair.',
+      'If the problem is limited to a single fixture, describe what is affected and whether it happens when other fixtures run. Ask the plumber to separate the diagnostic fee, proposed repair and cleanup in the estimate.'
+    ],
+    link: ['https://water.newarknj.gov/faq', 'Newark Water and Sewer guidance for leaks and backups']
+  },
+  '/plumbing/new-jersey/jersey-city/': {
+    title: 'Jersey City Plumbing Guide: Sewer Emergencies and Repair Quotes',
+    description: 'Find Jersey City’s separate sewer emergency and water issue contacts. Prepare the details a plumber needs to quote a drain or building plumbing repair.',
+    heading: 'Use the Jersey City contact for the type of problem',
+    paragraphs: [
+      'The Jersey City Municipal Utilities Authority lists 201-432-1150 for emergency sewer issues and 1-800-575-4433 for water-related issues. Have the street address ready and explain whether you have a backup, a visible leak or a water-service problem.',
+      'For a building repair, tell the plumber which floors and fixtures are affected and whether other units have the same problem. Ask who needs access to common areas and what the quote includes if the technician needs a second visit.'
+    ],
+    link: ['https://jcmua.com/contact-jcmua/', 'Jersey City Municipal Utilities Authority water and sewer contacts']
+  },
   '/kitchen-remodeling/new-jersey/newark/': {
     title: 'Newark Kitchen Remodel Quotes and Permit Checklist',
     description: 'Compare Newark kitchen remodel quotes by scope. Check permit responsibility for layout, wiring, plumbing and ventilation with Newark’s Building Division.',
