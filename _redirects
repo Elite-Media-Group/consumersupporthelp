@@ -1,3 +1,9 @@
+/docs/*  /404.html  404!
+/tools/*  /404.html  404!
+/netlify/*  /404.html  404!
+/netlify.toml  /404.html  404!
+/package.json  /404.html  404!
+
 /auto.html  /auto-insurance.html  301
 /go/home-security  /home-security-quote/  302
 /final-expense.html  /final-expense  301!
