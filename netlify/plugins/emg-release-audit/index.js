@@ -8,7 +8,7 @@ const {excluded}=require('../../../tools/home-security/coverage.json');
 const excludedStates=new Set(excluded.map(state=>state.toLowerCase().replaceAll(' ','-')));
 const exactRedirects=new Set(['/auto.html','/go/home-security','/sitemap/xml']);
 exports.onPostBuild=async({constants,utils})=>{
- const root=constants.PUBLISH_DIR, xml=await fs.readFile(path.join(root,'sitemap.xml'),'utf8');
+ const root=path.resolve(constants.PUBLISH_DIR), xml=await fs.readFile(path.join(root,'sitemap.xml'),'utf8');
  const analytics=await auditAnalytics(root);
  console.log('EMG_GA4_COVERAGE '+JSON.stringify(analytics));
  if(!analytics.pages||analytics.failures.length) {
