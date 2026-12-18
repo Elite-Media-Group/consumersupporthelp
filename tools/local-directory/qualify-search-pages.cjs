@@ -35,7 +35,8 @@ function migratePestIntake(html, route) {
     html = html.replace(form, markup => {
       const submit = /<(?:button|input)\b(?=[^>]*\btype="submit")/i;
       if (!submit.test(markup)) throw new Error('Missing pest submit button at ' + route);
-      return markup.replace(submit, match =>
+      const postForm = markup.replace(/^<form\b/i, '<form method="post" action="/.netlify/functions/pest-control-intake"');
+      return postForm.replace(submit, match =>
         '<p><label><input type="checkbox" name="loop-consent" required> I agree that Consumer Support Help may contact me about this request. <a href="/privacy">Privacy policy</a></label></p>' + match);
     });
     html = html.replace('</body>', '<script defer src="/assets/pest-control-intake.js"></script></body>');
