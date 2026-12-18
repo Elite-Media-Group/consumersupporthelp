@@ -174,6 +174,31 @@ edit(path.join(root,'index.html'),html => metadata(html,
   'Find consumer guides by state and city. Compare insurance and coverage options, get help with benefits, and learn what to check before hiring home service contractors.')
   .replace('<h1>Get the Consumer Support Help You Need — Free</h1>', '<h1>Find help with insurance, benefits and home services</h1>'));
 
+// City guides with a sourced local answer can send readers to the state and
+// national guides for the general checklist, which is repeated there in full.
+const localEvidence = /<(?:section|article)\b[^>]*\bdata-(?:local-evidence|nri-local|acs-local|cms-local|ssa-local|marketplace-local|city-research)(?=[\s=>])/i;
+const sharedChecklist = /<article class="service-guide-panel">[\s\S]*?<\/article>/i;
+let focusedCityGuides = 0;
+for (const url of published) {
+  const route = new URL(url).pathname;
+  const [service, state, city, extra] = route.split('/').filter(Boolean);
+  if (!Object.hasOwn(intent, service) || !city || extra || !areas.has(state + '/' + city)) continue;
+
+  const file = path.join(root, route, 'index.html');
+  const html = fs.readFileSync(file, 'utf8');
+  const checklist = html.match(sharedChecklist)?.[0];
+  // Bespoke pages and guides without sourced local answers keep their copy.
+  if (!checklist || !localEvidence.test(html)) continue;
+  if (/<form\b|href=["']tel:|data-service-call/i.test(checklist) ||
+      !html.includes('href="/' + service + '/' + state + '/"') ||
+      !html.includes('href="/' + service + '"')) {
+    throw new Error('Cannot remove repeated checklist without preserving actions and guides: ' + route);
+  }
+  fs.writeFileSync(file, html.replace(sharedChecklist, ''));
+  focusedCityGuides++;
+}
+console.log('Removed the repeated service checklist from ' + focusedCityGuides + ' sourced city guides.');
+
 if (Object.keys(intent).length !== Object.keys(verticals).length) throw new Error('Incomplete search intent coverage');
 console.log('Updated search intent on ' + [...badges.values()].reduce((a,b) => a+b,0) + ' state and city guides across ' + badges.size + ' verticals, plus national and directory pages.');
 console.log(JSON.stringify(Object.fromEntries(badges)));
