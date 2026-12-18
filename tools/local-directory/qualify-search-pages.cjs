@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const verticals = require('./verticals.cjs');
+const dids = require('./dids.json');
 const { excluded } = require('../home-security/coverage.json');
 const root = path.resolve(__dirname, '../..');
 const sitemap = path.join(root, 'sitemap.xml');
@@ -19,17 +20,17 @@ const canonical = /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i;
 
 
 function migratePestIntake(html, route) {
-  let hasForm = false;
+  const form = /<form\b[^>]*\bid="pc-lead-form"[^>]*>[\s\S]*?<\/form>/i;
+  const hasForm = form.test(html);
   html = html.replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gi, (tag, script) => {
+    if (hasForm && script.includes('pc-lead-form') && script.includes('lead_form_complete')) return '';
     if (!script.includes('api.hsforms.com/')) return tag;
-    if (script.includes('pc-lead-form')) hasForm = true;
-    else if (!script.includes('pest_control_quote')) throw new Error('Unknown legacy intake at ' + route);
+    if (!script.includes('pest_control_quote')) throw new Error('Unknown legacy intake at ' + route);
     return '';
   });
   if (html.includes('api.hsforms.com/')) throw new Error('Legacy pest lead endpoint remains at ' + route);
   if (hasForm) {
-    const form = /<form\b[^>]*\bid="pc-lead-form"[^>]*>[\s\S]*?<\/form>/i;
-    if (!form.test(html) || !html.includes('id="form-error"') || !html.includes('id="call-now-panel"')) {
+    if (!html.includes('id="form-error"') || !html.includes('id="call-now-panel"')) {
       throw new Error('Missing pest intake elements at ' + route);
     }
     html = html.replace(form, markup => {
@@ -48,7 +49,13 @@ function migratePestIntake(html, route) {
 let ssdiPages = 0;
 function update(file, route, vertical) {
   let html = fs.readFileSync(file, 'utf8');
-  if (vertical === 'pest-control') html = migratePestIntake(html, route);
+  if (vertical === 'pest-control') {
+    html = migratePestIntake(html, route)
+      .replace(/<a href="\/contact\/" class="btn-primary">Get Free Quotes<\/a>/g,
+        '<a href="tel:' + dids['pest-control'] + '" class="btn-primary">Call about pest control</a>')
+      .replace(/<a href="(\/pest-control\/[a-z-]+\/[a-z0-9-]+\/)">([^<]+)<\/a>/g,
+        (anchor, target, label) => fs.existsSync(path.join(root, target, 'index.html')) ? anchor : label);
+  }
   const segments = route.split('/').filter(Boolean);
   const isGeo = segments.length >= 2 && segments[0] === vertical;
   const generated = isGeo && html.includes('class="service-guide-columns"');
@@ -60,12 +67,11 @@ function update(file, route, vertical) {
     hideFromSearch.add(origin + route);
     html = html.replace(robots, '').replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   }
-  // Kitchen Remodeling and SSDI have dedicated numbers for both national and local guides.
-  if ((generated || listing || excludedMarket) && vertical !== 'kitchen-remodeling' && vertical !== 'ssdi') {
+  if (listing || excludedMarket) {
     html = html.replace(callTop, '').replace(callBottom, '');
   }
-  if (vertical === 'ssdi') {
-    const target = 'href="tel:' + require('./dids.json').ssdi + '"';
+  if (vertical === 'ssdi' && !listing) {
+    const target = 'href="tel:' + dids.ssdi + '"';
     if (html.split(target).length < 3) throw new Error('Missing SSDI call actions: ' + route);
     ssdiPages++;
   }
