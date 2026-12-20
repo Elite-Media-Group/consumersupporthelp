@@ -543,7 +543,8 @@ a{color:var(--csh-teal-dark);}
 
         <p style="text-align:center;margin:0 0 18px"><a href="tel:+18554484993" data-call style="display:block;background:var(--ars-red);color:white;text-decoration:none;padding:14px 12px;border-radius:6px;font-weight:700">Call 1-855-448-4993</a><small style="color:#C6D8E7">Phone lines open 24/7 · Service availability varies by location</small></p>
         <p class="form-status">Call now or tell us what service your home needs below.</p>
-        <form id="ars-lead-form" novalidate>
+        <form id="ars-lead-form" method="post" action="/.netlify/functions/hvac-lead" novalidate>
+          <noscript><p>Online requests require JavaScript. Please call <a href="tel:+18554484993">1-855-448-4993</a> instead.</p></noscript>
           <div hidden aria-hidden="true"><label>Leave empty<input name="website" id="f-website" tabindex="-1" autocomplete="off"></label></div>
           <div class="field-row">
             <div class="field">
