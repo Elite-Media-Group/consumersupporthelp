@@ -56,8 +56,21 @@ function edit(file, transform) {
 
 const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const published = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim()));
+const { updateLastmod } = require('./verified-lastmod.cjs');
+const revisionDates = new Map();
+function mark(route, date) {
+  const url = origin + route;
+  if (published.has(url) && (!revisionDates.has(url) || revisionDates.get(url) < date)) revisionDates.set(url, date);
+}
 const badges = new Map();
 for (const [id, [term, answer, action]] of Object.entries(intent)) {
+  // Search intent revision a2a40c1e (Dec 11); kitchen added in 398aef08 (Dec 16 UTC).
+  const revision = id === 'kitchen-remodeling' ? '2026-12-16' : '2026-12-11';
+  mark('/' + id, revision);
+  mark('/' + id + '/', revision);
+  // Directory hub official source links repaired in 33a44bbe (Dec 18).
+  mark('/local-services/' + id + '/', '2026-12-18');
+  mark('/local-services/' + id, '2026-12-18');
   const national = path.join(root,id + '.html');
   edit(national,html => {
     if (!/<title>[\s\S]+?<\/title>/i.test(html) || !html.includes('id="browse-local-service"')) {
@@ -95,6 +108,7 @@ for (const [id, [term, answer, action]] of Object.entries(intent)) {
       .replace('<h2>What should I ask before I move forward?</h2>', '<h2>' + escape(action) + '</h2>')
       .replace('<h2>Make your comparison easier</h2>', '<h2>Details to check before deciding</h2>');
     fs.writeFileSync(file,updated);
+    mark(route, revision);
     count++;
   }
   if (!count) throw new Error('No updated state or city guides for ' + id);
@@ -145,6 +159,7 @@ const localDecisions = {
 };
 
 for (const [route, guide] of Object.entries(localDecisions)) {
+  mark(route, '2026-12-18');
   if (!published.has(origin + route)) throw new Error('Local decision guide missing from sitemap: ' + route);
   edit(path.join(root, route, 'index.html'), html => {
     const intro = /<p class="service-guide-intro"[^>]*>[\s\S]*?<\/p>/i;
@@ -157,6 +172,7 @@ for (const [route, guide] of Object.entries(localDecisions)) {
   });
 }
 
+mark('/pest-control/washington/seattle/', '2026-12-11');
 edit(path.join(root,'pest-control/washington/seattle/index.html'), html => {
   const section = '<section class="section" id="seattle-termites"><div class="container"><h2>Are there termites in Seattle?</h2>' +
     '<p>Yes. Washington State University Extension identifies dampwood and subterranean termites in the region. Dampwood termites are associated with wet or decaying wood, so ask the inspector to check for moisture problems and identify the species before recommending treatment.</p>' +
@@ -169,6 +185,7 @@ edit(path.join(root,'pest-control/washington/seattle/index.html'), html => {
     .replace(anchor,section + anchor);
 });
 
+mark('/', '2026-12-20'); // Newsletter form and consent repair.
 edit(path.join(root,'index.html'),html => metadata(html,
   'Insurance, Benefits & Home Service Guides | ' + brand,
   'Find consumer guides by state and city. Compare insurance and coverage options, get help with benefits, and learn what to check before hiring home service contractors.')
@@ -195,6 +212,7 @@ for (const url of published) {
     throw new Error('Cannot remove repeated checklist without preserving actions and guides: ' + route);
   }
   fs.writeFileSync(file, html.replace(sharedChecklist, ''));
+  mark(route, '2026-12-18'); // Sourced local answer revision 678c1314.
   focusedCityGuides++;
 }
 console.log('Removed the repeated service checklist from ' + focusedCityGuides + ' sourced city guides.');
@@ -202,3 +220,16 @@ console.log('Removed the repeated service checklist from ' + focusedCityGuides +
 if (Object.keys(intent).length !== Object.keys(verticals).length) throw new Error('Incomplete search intent coverage');
 console.log('Updated search intent on ' + [...badges.values()].reduce((a,b) => a+b,0) + ' state and city guides across ' + badges.size + ' verticals, plus national and directory pages.');
 console.log(JSON.stringify(Object.fromEntries(badges)));
+
+// The pest intake and consent correction (97ca1f3f, d4802afb) materially changed those pages.
+for (const url of published) {
+  const route = new URL(url).pathname;
+  if (route.startsWith('/kitchen-remodeling/')) mark(route, '2026-12-16');
+  if (route === '/pest-control' || route.startsWith('/pest-control/')) {
+    const file = route === '/pest-control' ? path.join(root, 'pest-control.html') : path.join(root, route, 'index.html');
+    if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes('id="pc-lead-form"')) mark(route, '2026-12-18');
+  }
+}
+const revised = updateLastmod(sitemap, revisionDates);
+fs.writeFileSync(path.join(root,'sitemap.xml'), revised.xml);
+console.log('Updated ' + revised.updated + ' sitemap dates tied to verified content revisions; URL membership unchanged.');
