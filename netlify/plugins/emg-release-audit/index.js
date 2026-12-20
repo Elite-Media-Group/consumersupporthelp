@@ -11,6 +11,11 @@ exports.onPostBuild=async({constants,utils})=>{
  const root=path.resolve(constants.PUBLISH_DIR), xml=await fs.readFile(path.join(root,'sitemap.xml'),'utf8');
  const analytics=await auditAnalytics(root);
  console.log('EMG_GA4_COVERAGE '+JSON.stringify(analytics));
+ console.log('EMG_FORM_AUDIT '+JSON.stringify({forms:analytics.forms,failures:analytics.formFailures.slice(0,30)}));
+ if(analytics.formFailures.length || !analytics.forms.newsletter || !analytics.forms.pest || !analytics.forms.security || !analytics.forms.hvac){
+  utils.build.failBuild('Lead capture HTML checks failed; inspect EMG_FORM_AUDIT '+JSON.stringify(analytics.formFailures.slice(0,10)));
+  return;
+ }
  if(!analytics.pages||analytics.failures.length) {
   utils.build.failBuild('GA4 HTML coverage failed; inspect EMG_GA4_COVERAGE');
   return;

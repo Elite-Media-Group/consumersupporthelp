@@ -107,25 +107,30 @@ function wireLeadForms(){
 }
 
 function wireSignup(){
-  document.querySelectorAll("form.signup-form").forEach(function(form){
-    form.addEventListener("submit", function(e){
+  document.querySelectorAll('form.signup-form[action="/api/csh-newsletter"]').forEach(function(form){
+    form.addEventListener("submit", async function(e){
       e.preventDefault();
       var status = form.querySelector(".status");
-      var emailEl = form.querySelector("input[type=email]");
-      var email  = emailEl ? emailEl.value.trim() : "";
-      if(!email){ if(status){ status.textContent = "Please enter an email."; } return; }
-      if(!window.LEAD_ENDPOINT){
-        if(status){ status.textContent = "Email signup is temporarily unavailable."; }
-        return;
+      var button = form.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = "Saving your signup...";
+      try {
+        var response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+          body: new URLSearchParams(new FormData(form)),
+          credentials: "same-origin",
+          redirect: "error"
+        });
+        if (!response.ok || (await response.json()).accepted !== true) throw new Error("Not saved");
+        status.textContent = "Thanks! Your newsletter signup was received.";
+        form.reset();
+      } catch {
+        status.textContent = "Your signup was not saved. Please try again.";
+      } finally {
+        button.disabled = false;
       }
-      fetch(window.LEAD_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ category: "Newsletter", source: location.pathname, email: email, consent: true })
-      })
-      .then(function(){ if(status){ status.textContent = "Thanks for signing up!"; } form.reset(); })
-      .catch(function(){ if(status){ status.textContent = "Sign-up failed. Try again later."; } });
     });
   });
 }

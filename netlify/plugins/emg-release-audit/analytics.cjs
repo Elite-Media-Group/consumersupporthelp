@@ -2,6 +2,7 @@
 
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { auditForms } = require('./forms.cjs');
 
 const measurementId = 'G-M3FTEYNNQ0';
 const loader = '<script async src="https://www.googletagmanager.com/gtag/js?id=' + measurementId + '"></script>';
@@ -62,7 +63,7 @@ function ensureAnalytics(html) {
 }
 
 async function auditAnalytics(root) {
-  const metrics = { pages: 0, alreadyCovered: 0, missing: 0, duplicate: 0, repaired: 0, excluded: 0, failures: [] };
+  const metrics = { pages: 0, alreadyCovered: 0, missing: 0, duplicate: 0, repaired: 0, excluded: 0, failures: [], forms: {newsletter:0,pest:0,security:0,hvac:0,other:0}, formFailures: [] };
   async function walk(relative) {
     for (const entry of await fs.readdir(path.join(root, relative), { withFileTypes: true })) {
       const name = path.join(relative, entry.name);
@@ -79,6 +80,9 @@ async function auditAnalytics(root) {
         continue;
       }
       metrics.pages++;
+      const forms = auditForms(beforeHtml, name);
+      for (const [type, count] of Object.entries(forms.counts)) metrics.forms[type] += count;
+      metrics.formFailures.push(...forms.failures);
       const before = measure(beforeHtml);
       if (!before.loads || !before.configs) metrics.missing++;
       if (before.loads > 1 || before.configs > 1) metrics.duplicate++;
