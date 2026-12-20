@@ -294,12 +294,14 @@
     <div class="signup">
       <h2 style="margin:0 0 .3em;">Get updates that actually help.</h2>
       <p style="margin:0;color:var(--muted);">Occasional emails about new programs, eligibility changes, and case-area updates. No spam, ever.</p>
-      <form action="/thank-you.html" class="signup-form">
-        <input type="email" name="email" required placeholder="Email address">
+      <form action="/api/csh-newsletter" class="signup-form" method="post">
+        <input type="email" name="email" required maxlength="254" autocomplete="email" aria-label="Email address" placeholder="Email address">
+        <label><input type="checkbox" name="consent" value="yes" required> I agree to receive occasional Consumer Support Help newsletter emails.</label>
+        <div hidden aria-hidden="true"><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn btn-primary">Sign Me Up</button>
+        <div class="status" role="status" aria-live="polite" style="margin-top:10px;font-size:.95rem;"></div>
       </form>
-      <p class="form-privacy" style="font-size:0.85rem;color:#666;margin-top:8px;">Your information is never sold or shared. Elite Media Group LLC respects your privacy.</p>
-      <div class="status" style="margin-top:10px;font-size:.95rem;"></div>
+      <p class="form-privacy" style="font-size:0.85rem;color:#666;margin-top:8px;">Newsletter signup is optional and does not request a service quote. See our <a href="/privacy">Privacy Policy</a>.</p>
     </div>
   </div>
 </section>
