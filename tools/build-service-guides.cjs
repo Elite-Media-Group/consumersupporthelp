@@ -6,10 +6,30 @@ const origin = 'https://consumersupporthelp.com';
 const guides = {
   'kitchen-remodeling': {
     name: 'Kitchen Remodeling',
+    heading: 'Kitchen remodeling: what to include in a contractor estimate',
     question: 'What should a kitchen remodel quote include?',
-    answer: 'Compare quotes for the same layout, cabinets, countertops and appliances. Ask each contractor to itemize demolition, electrical and plumbing changes, ventilation, permits and cleanup.',
-    steps: ['Mark fixtures and appliances that will move.', 'Compare material allowances and lead times.', 'Ask how unforeseen repairs and changes are priced and approved.'],
-    source: ['FTC guidance on hiring a contractor', 'https://consumer.ftc.gov/features/pass-it-on/home-repair-scams'],
+    answer: 'Start with the same project scope for every contractor. A cosmetic refresh, replacement of cabinets and counters, and a remodel that moves appliances, pipes or walls are different jobs. Ask for an itemized written estimate that specifies the materials, work to be performed, exclusions and expected timing.',
+    steps: [
+      'List cabinets, hardware, countertops, backsplash, fixtures, flooring and appliances to keep or replace.',
+      'Mark proposed changes to the sink, range, island or ventilation; ask who coordinates qualified trades and any required permits and inspections.',
+      'Identify demolition, removal, disposal, delivery, preparation and cleanup separately.',
+    ],
+    sections: [
+      ['How to compare two written estimates', [
+        'Check whether the bids cover the same layout and finishes. Ask which products are specified, which prices are allowances, what is excluded and how unavailable items or delayed deliveries affect the schedule.',
+        'Confirm who buys the materials, how progress payments work and what happens if unexpected damage is found. Require written approval of extra work before it begins. A low total can be misleading when preparation or necessary trade work is excluded.',
+      ]],
+      ['Questions to ask before signing', [
+        'Ask who manages subcontractors, permits and inspections; verify credentials required in your area and request evidence of insurance. Confirm the written warranty, start and completion estimates and the point of contact for changes. The FTC recommends comparing multiple written estimates and avoiding payment of the entire project price before work begins.',
+        'Have appropriately qualified professionals assess structural, electrical, gas or plumbing changes. Check the requirements of your local permitting authority before approving work. Do not assume a contractor, quoted price or appointment is available at a particular address.',
+      ]],
+    ],
+    source: ['FTC consumer guidance on hiring a contractor', 'https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam'],
+    related: [
+      ['/plumbing', 'Compare plumbing repair estimates'],
+      ['/electrical', 'What to ask an electrical contractor'],
+      ['/flooring', 'Compare flooring installation quotes'],
+    ],
   },
   'appliance-repair': {
     name: 'Appliance Repair',
@@ -34,10 +54,29 @@ const guides = {
   },
   plumbing: {
     name: 'Plumbing Services',
+    heading: 'Plumbing repair: when to call a plumber and how to compare estimates',
     question: 'What should I ask before hiring a plumber?',
-    answer: 'Describe the affected fixture or area and ask how diagnosis is billed. Request an estimate that separates parts, labor, access work and any required permit.',
-    steps: ['Tell the plumber whether one fixture or multiple rooms are affected.', 'Ask about after-hours charges, access and who repairs walls or finishes opened to reach a pipe.', 'Confirm which parts and work are covered by the warranty.'],
-    source: ['EPA WaterSense', 'https://www.epa.gov/watersense'],
+    answer: 'Explain which fixture or room is affected, when the problem started and whether using other fixtures changes it. Ask how the diagnosis is billed and request an estimate for the same repair scope from each plumber. If flooding, sewage or water near electricity creates an immediate hazard, prioritize safety and seek appropriate emergency or qualified assistance.',
+    steps: [
+      'Note whether one fixture or several rooms are affected, whether damage is visible and whether the problem has happened before.',
+      'Ask about diagnostic and after-hours charges, materials, access work, any required permits and cleanup.',
+      'Confirm who restores opened walls or finishes and which work and parts the written warranty covers.',
+    ],
+    sections: [
+      ['What information helps a plumber diagnose the problem?', [
+        'When the area is safe, document the location and timing of the problem. For a suspected leak, EPA WaterSense suggests comparing water-meter readings during a period when no water is being used. An unexplained change may indicate leakage; it does not identify the source. Avoid opening walls or working around electricity yourself.',
+      ]],
+      ['What should a written plumbing estimate include?', [
+        'Ask for the expected repair method, labor, parts, service-call charge and any necessary access work. Confirm whether the price covers a return visit, disposal, cleanup and restoration of finishes. Compare the same scope, not just the initial price.',
+        'Ask which options address the cause of the problem and which are temporary measures. If the diagnosis is uncertain, understand which charges are authorized and require an updated written estimate before agreeing to additional work.',
+      ]],
+      ['Before authorizing a repair', [
+        'Check applicable local contractor or trade credentials, insurance, anticipated scheduling and warranty terms. Keep the estimate, documentation and final invoice. If you rent, confirm with your property manager who has authority and responsibility to approve repairs.',
+      ]],
+    ],
+    source: ['EPA WaterSense: finding household leaks', 'https://www.epa.gov/watersense/fix-leak-week'],
+    references: [['FTC consumer guidance on hiring a contractor', 'https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam']],
+    related: [['/water-damage', 'Understand water damage restoration estimates']],
   },
   siding: {
     name: 'Siding Repair and Replacement',
@@ -64,10 +103,10 @@ for (const [slug, guide] of Object.entries(guides)) {
 <script type="application/ld+json">${schema}</script></head><body>
 <div id="site-header"></div><main class="container" style="max-width:780px;padding-block:3rem">
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/home-services">Home Services</a></nav>
-<h1>${escape(guide.name)}</h1>
+<h1>${escape(guide.heading || guide.name)}</h1>
 <section><h2>${escape(guide.question)}</h2><p>${escape(guide.answer)}</p></section>
 <section><h2>Before you request an estimate</h2><ul>${guide.steps.map(step => '<li>' + escape(step) + '</li>').join('')}</ul></section>
-<p><a href="${guide.source[1]}">${escape(guide.source[0])}</a></p>
+${(guide.sections || []).map(([heading, paragraphs]) => '<section><h2>' + escape(heading) + '</h2>' + paragraphs.map(text => '<p>' + escape(text) + '</p>').join('') + '</section>\n').join('')}<p><a href="${escape(guide.source[1])}">${escape(guide.source[0])}</a></p>${(guide.references || []).map(([label, href]) => '\n<p><a href="' + escape(href) + '">' + escape(label) + '</a></p>').join('')}${guide.related ? '\n<section><h2>Related home service guides</h2><ul>' + guide.related.map(([href, label]) => '<li><a href="' + escape(href) + '">' + escape(label) + '</a></li>').join('') + '</ul></section>\n<p>Prepared by Consumer Support Help. We provide information and referrals, not contractor services. Service availability varies by address and provider.</p>' : ''}
 <p><a href="/home-services">Browse all home services</a></p>
 </main><div id="site-footer"></div><script defer src="/assets/script.js"></script></body></html>
 `);
