@@ -230,6 +230,20 @@ for (const url of published) {
     if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes('id="pc-lead-form"')) mark(route, '2026-12-18');
   }
 }
+// Controlled AEO pilot: exactly ten existing canonical pages, ten untouched controls.
+const aeoPilot = require('./aeo-pilot.cjs');
+for (const row of aeoPilot.rows) {
+  if (!published.has(origin + row.route) || !published.has(origin + row.control)) throw Error('AEO cohort route not published: ' + row.route);
+  edit(path.join(root, row.route, 'index.html'), html => {
+    if ((html.match(/<\/main>/gi) || []).length !== 1 || html.includes('id="aeo-local-answer"')) throw Error('AEO pilot anchor invalid: '+row.route);
+    return html.replace(/<\/main>/i, '<div class="container">'+aeoPilot.render(row.route, 'section')+'</div></main>');
+  });
+  mark(row.route, aeoPilot.date);
+  const control = fs.readFileSync(path.join(root, row.control, 'index.html'), 'utf8');
+  if (control.includes('id="aeo-local-answer"')) throw Error('AEO control modified: '+row.control);
+}
+console.log('AEO pilot: 10 enhanced pages and 10 unchanged controls verified.');
+
 const revised = updateLastmod(sitemap, revisionDates);
 fs.writeFileSync(path.join(root,'sitemap.xml'), revised.xml);
 console.log('Updated ' + revised.updated + ' sitemap dates tied to verified content revisions; URL membership unchanged.');
