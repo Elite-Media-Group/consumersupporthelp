@@ -1,0 +1,174 @@
+{
+  "pilot": "EMG localized AEO pilot",
+  "site": "ConsumerSupportHelp",
+  "sourceChecked": "2026-12-27",
+  "baselineWindow": "2026-12-20 to 2026-12-26 (complete days; data pending retrieval)",
+  "baselineGA4": null,
+  "baselineAIReferrals": null,
+  "directAssistantCitationBaseline": null,
+  "proxy": [
+    {
+      "route": "/pest-control/washington/seattle/",
+      "question": "How do I report rats or rodent activity in Seattle?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/minnesota/minneapolis/",
+      "question": "Who should I contact about pests in a Minneapolis rental home?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/connecticut/hartford/",
+      "question": "Does Hartford 311 handle rodents outside a property?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/massachusetts/boston/",
+      "question": "Where can I report rat activity in a Boston neighborhood?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/pennsylvania/philadelphia/",
+      "question": "Can Philadelphia Vector Control help with rats inside a home or in a park?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/colorado/denver/",
+      "question": "What can Denver residents do before arranging a mouse or rat inspection?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/ohio/cleveland/",
+      "question": "Where should I report a garbage-related pest nuisance in Cleveland?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/florida/miami/",
+      "question": "How can I request a mosquito inspection in Miami-Dade County?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/florida/tampa/",
+      "question": "How do I check mosquito service availability around Tampa?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    },
+    {
+      "route": "/pest-control/tennessee/nashville/",
+      "question": "Where can Nashville residents find local mosquito-management guidance?",
+      "returned": true,
+      "exactUrlObserved": false,
+      "note": "tool-result web retrieval proxy, not direct assistant citations; 10 requested, returned result coverage may be incomplete"
+    }
+  ],
+  "notes": "Do not infer zero from missed reports. Ten treatment and ten observational controls; not randomized. CSH four control indexing statuses not independently verified; inherited monitoring showed 16 priority city routes indexed as of Dec 20. Pets all cohort entries are local-resource-guide. Exact web result proxy is not citation visibility. Track the actual deploy timestamp before starting post-period.",
+  "pairs": [
+    {
+      "route": "/pest-control/washington/seattle/",
+      "control": "/pest-control/washington/spokane/",
+      "question": "How do I report rats or rodent activity in Seattle?",
+      "answer": "Public Health — Seattle & King County handles rodent reports in Seattle. Its online complaint system has a Seattle-specific rodent category; complaints about accumulated garbage or junk go through Seattle’s Find It, Fix It service instead.",
+      "next": "Record the location and whether the issue is visible from the street. Use the county instructions to select the correct complaint type. For an infestation inside your home, confirm what the public agency handles and arrange a private inspection if needed.",
+      "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/getting-rid-rats-mice/seattle-rodent-complaints.pdf?hash=EB9C716F7B4A99E6FA83EF8DB5E78E65&rev=94f3df96b8db4ae2ad725e567760ad8b",
+      "label": "King County rodent reporting instructions"
+    },
+    {
+      "route": "/pest-control/minnesota/minneapolis/",
+      "control": "/pest-control/ohio/cincinnati/",
+      "question": "Who should I contact about pests in a Minneapolis rental home?",
+      "answer": "The City of Minneapolis tells renters to notify the property owner in writing about a pest issue. If the owner does not respond, the city's rental housing guidance directs renters to 311 for an inspection referral.",
+      "next": "Keep a copy of your request and dated photos of the affected areas. The city distinguishes rental housing complaints from Animal Control, which does not respond to household pest complaints. Ask the city about your situation before paying for a service yourself.",
+      "url": "https://www.ci.minneapolis.mn.us/resident-services/property-housing/housing/renting/renters/help/",
+      "label": "Minneapolis rental housing and pest complaint guidance"
+    },
+    {
+      "route": "/pest-control/connecticut/hartford/",
+      "control": "/pest-control/new-jersey/newark/",
+      "question": "Does Hartford 311 handle rodents outside a property?",
+      "answer": "Yes. Hartford has a specific 311 request for rodents seen outside a property, including rodents attracted to garbage or debris. The city describes its inspection focus as multifamily housing and commercial properties, with consultation rather than baiting for single-family properties.",
+      "next": "Give the city the exact location and describe what you have seen. Ask the property owner or a licensed pest professional about interior infestation or ongoing private treatment; a public complaint does not replace a property owner's pest-management work.",
+      "url": "https://www.hartfordct.gov/Government/Departments/Public-Works/Hartford-311/External-Rodent-Complaint",
+      "label": "Hartford external rodent complaint"
+    },
+    {
+      "route": "/pest-control/massachusetts/boston/",
+      "control": "/pest-control/pennsylvania/pittsburgh/",
+      "question": "Where can I report rat activity in a Boston neighborhood?",
+      "answer": "Boston's Rodent Action Plan directs residents to 311 when they notice evidence of rat activity. The city offers a non-emergency service request channel rather than asking residents to identify or treat the cause themselves.",
+      "next": "Note the street location, where you observed activity and whether nearby trash may be involved. Submit the report through Boston 311 and ask separately about any infestation within your own property.",
+      "url": "https://content.boston.gov/departments/inspectional-services/boston-rodent-action-plan-brap",
+      "label": "Boston Rodent Action Plan"
+    },
+    {
+      "route": "/pest-control/pennsylvania/philadelphia/",
+      "control": "/pest-control/ohio/columbus/",
+      "question": "Can Philadelphia Vector Control help with rats inside a home or in a park?",
+      "answer": "Philadelphia's health department lists rat complaints at residences and public parks as part of its Vector Control service. It directs restaurant and other food-business complaints to its Office of Food Protection and does not offer a service for mice inside homes.",
+      "next": "Use the city's rat-reporting page to identify the appropriate office. Include the street address and your contact information; ask what inspection or follow-up is available for your situation before arranging private treatment.",
+      "url": "https://www.phila.gov/services/mental-physical-health/report-a-health-or-safety-concern/report-rats/",
+      "label": "Philadelphia Department of Public Health rat reporting"
+    },
+    {
+      "route": "/pest-control/colorado/denver/",
+      "control": "/pest-control/colorado/colorado-springs/",
+      "question": "What can Denver residents do before arranging a mouse or rat inspection?",
+      "answer": "Denver's Pest Information Center recommends reducing access to food, water and shelter and considering professional assessment when rodents are on a property. Its rodent guide is specifically about rats and mice, rather than every wild animal found in the region.",
+      "next": "Make a note of where signs appear and ask the inspector to identify the animal and explain the proposed exclusion and follow-up work separately from treatment. Use the city's guide to understand which questions to ask.",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Public-Health-Environment/Public-Health-Investigations/Pest-Information-Center/Rodents",
+      "label": "Denver Public Health rodent information"
+    },
+    {
+      "route": "/pest-control/ohio/cleveland/",
+      "control": "/pest-control/missouri/kansas-city/",
+      "question": "Where should I report a garbage-related pest nuisance in Cleveland?",
+      "answer": "Cleveland's Department of Public Health accepts environmental nuisance complaints, including improperly accumulated rubbish associated with pests, through its complaint process or 311. The city says complaints beyond Cleveland's municipal boundary should go to the Cuyahoga County Board of Health instead.",
+      "next": "Describe the accumulation, its location and the observed nuisance. Confirm whether the address is within Cleveland before reporting. Ask a private pest professional about treatment inside your home if necessary.",
+      "url": "https://www.clevelandohio.gov/city-hall/departments/public-health/submit-complaint",
+      "label": "Cleveland environmental health complaint instructions"
+    },
+    {
+      "route": "/pest-control/florida/miami/",
+      "control": "/pest-control/south-carolina/charleston/",
+      "question": "How can I request a mosquito inspection in Miami-Dade County?",
+      "answer": "Miami-Dade County's Mosquito Control Division accepts requests for mosquito infestations, abandoned pools and property inspections through its 311 service. Its request process covers homes and businesses.",
+      "next": "Use the county's official service-request options and describe where mosquitoes are concentrated or where standing water is present. Check the agency's current instructions rather than assuming a particular visit or treatment is available.",
+      "url": "https://www.miamidade.gov/global/solidwaste/mosquito/contact-mosquito-control.page",
+      "label": "Miami-Dade Mosquito Control service requests"
+    },
+    {
+      "route": "/pest-control/florida/tampa/",
+      "control": "/pest-control/north-carolina/charlotte/",
+      "question": "How do I check mosquito service availability around Tampa?",
+      "answer": "Hillsborough County's mosquito service page distinguishes inspection requests for an individual property from neighborhood spray requests. It also currently posts a notice that routine requests are paused during a public-health response.",
+      "next": "Check the notice and current spraying map on the county page before making a request. If you need a private inspection, ask what it includes and how the provider will identify breeding sites; do not assume county service is immediately available.",
+      "url": "https://hcfl.gov/residents/property-owners-and-renters/mosquito-control/report-mosquito-related-issues",
+      "label": "Hillsborough County mosquito reporting and current service notice"
+    },
+    {
+      "route": "/pest-control/tennessee/nashville/",
+      "control": "/pest-control/oklahoma/oklahoma-city/",
+      "question": "Where can Nashville residents find local mosquito-management guidance?",
+      "answer": "Metro Public Health's Pest Management program covers Davidson County. Its mosquito information describes surveillance and public education and emphasizes removing breeding sites, including small containers that collect water.",
+      "next": "Look for standing water around your own property without disturbing unsafe areas. Contact the Metro program using the official page for questions about its current services, and compare private inspection scopes separately if needed.",
+      "url": "https://www.nashville.gov/departments/health/environmental-health/mosquito-information",
+      "label": "Metro Nashville mosquito information"
+    }
+  ]
+}
